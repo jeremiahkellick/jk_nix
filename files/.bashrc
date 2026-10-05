@@ -52,6 +52,9 @@ else # bash only
     # match all files and zero or more directories and subdirectories.
     shopt -s globstar
 
+    shopt -s extglob
+    shopt -s checkjobs
+
     if [ -f $HOME/.git-completion.bash ] && [ -f $HOME/.git-prompt.sh ]; then
         . $HOME/.git-completion.bash
         . $HOME/.git-prompt.sh

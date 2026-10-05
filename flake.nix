@@ -91,13 +91,16 @@
         ripgrep
         tcpdump
         tmux
-        wl-clipboard
       ];
 
       programs.bash = {
         enable = true;
         bashrcExtra = builtins.readFile ./files/.bashrc;
         profileExtra = builtins.readFile ./files/.profile;
+        historySize = null;
+        historyFileSize = null;
+        shellOptions = [];
+        enableCompletion = false;
       };
 
       home.file = {
@@ -293,6 +296,7 @@
             swayidle
             swaylock
             waybar
+            wl-clipboard
           ];
           home.file = {
             ".config/foot/foot.ini".source = ./files/foot.ini;
@@ -444,6 +448,19 @@
           home.username = "jeremiah";
           home.homeDirectory = "/home/jeremiah";
         }
+      ];
+    };
+
+    homeConfigurations."jeremiahkellick@Mac" = home-manager.lib.homeManagerConfiguration {
+      pkgs = import nixpkgs {
+        system = "aarch64-darwin";
+        config.allowUnfree = true;
+        inherit overlays;
+      };
+
+      modules = [
+        home
+        { home.username = "jeremiahkellick"; home.homeDirectory = "/Users/jeremiahkellick"; }
       ];
     };
 
