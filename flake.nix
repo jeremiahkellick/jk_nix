@@ -291,6 +291,7 @@
             foot
             jq
             nvimSway
+            pavucontrol
             radDebugger
             swayYasm clipman
             swayidle
