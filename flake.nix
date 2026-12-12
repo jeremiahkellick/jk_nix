@@ -314,7 +314,15 @@
       };
       programs.sway = { enable = true; wrapperFeatures.gtk = true; };
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
-      xdg.portal = { enable = true; wlr.enable = true; };
+      xdg.portal = {
+        enable = true;
+        wlr.enable = true;
+        # The default chooser (slurp) can only pick monitors. This one lists windows too.
+        wlr.settings.screencast = {
+          chooser_type = "dmenu";
+          chooser_cmd = "${pkgs.wmenu}/bin/wmenu -i -l 20 -p 'Share:'";
+        };
+      };
       security.pam.services.swaylock = {};
 
       services.pulseaudio.enable = false;
@@ -334,6 +342,7 @@
       services.printing.enable = true;
 
       programs.firefox.enable = true;
+      programs.obs-studio.enable = true;
 
       fonts.packages = with pkgs; [
         inconsolata
