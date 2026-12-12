@@ -70,9 +70,32 @@ vim.keymap.set('n', '<leader>pf', fzf_lua.files, {})
 vim.keymap.set('n', '<C-p>', fzf_lua.git_files, {})
 vim.keymap.set('n', '<leader>ps', fzf_lua.live_grep, {})
 
-vim.keymap.set('n', '<leader>gs', vim.cmd.Git)
+vim.keymap.set('n', '<leader>gs', '<cmd>CodeDiff<CR>')
 
 require('gitsigns').setup()
+
+local ok_codediff, codediff = pcall(require, 'codediff')
+if ok_codediff then
+    codediff.setup({
+        highlights = {
+            line_insert = '#203225',
+            line_delete = '#311f23',
+            char_insert = '#25422d',
+            char_delete = '#46262c',
+            line_move = '#1e2938',
+        },
+        diff = {
+            compute_moves = true,
+        },
+        explorer = {
+            position = 'bottom',
+            icons = {
+                folder_closed = '▸',
+                folder_open = '▾',
+            },
+        },
+    })
+end
 
 vim.keymap.set('i', '<C-BS>', '<C-w>')
 vim.keymap.set('i', '<C-h>', '<C-w>')

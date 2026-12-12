@@ -24,11 +24,25 @@
     experimental-features = [ "nix-command" "flakes" "ca-derivations" ];
 
     overlays = [
-      (final: prev: {
-         inherit (import nixpkgs-unstable {
+      (final: prev: let
+        unstable = import nixpkgs-unstable {
           inherit (prev.stdenv.hostPlatform) system;
           inherit (prev) config;
-        }) antigravity-cli claude-code discord firefox; # packages to get from nixpkgs-unstable
+        };
+      in {
+        inherit (unstable) antigravity-cli claude-code discord firefox; # packages to get from nixpkgs-unstable
+        vimPlugins = prev.vimPlugins // {
+          # Temporary fork with https://github.com/esmuellert/codediff.nvim/pull/622
+          codediff-nvim = unstable.vimPlugins.codediff-nvim.overrideAttrs {
+            version = "4.2.2-pr622";
+            src = prev.fetchFromGitHub {
+              owner = "jeremiahkellick";
+              repo = "codediff.nvim";
+              rev = "7414e97587b727f346f13fccc4df2ac2943c090d";
+              hash = "sha256-bTTtcpZej6ChFuN/F7MdeuO8JHwBCqO3CFhChqW5Bak=";
+            };
+          };
+        };
       })
     ];
 
@@ -45,6 +59,7 @@
         };
       })
       blink-cmp
+      codediff-nvim
       fzf-lua
       gitsigns-nvim
       luasnip
@@ -52,7 +67,6 @@
       nvim-treesitter
       nvim-treesitter-textobjects
       undotree
-      vim-fugitive
       vim-repeat
       vim-sleuth
       vim-surround
