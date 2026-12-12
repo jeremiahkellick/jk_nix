@@ -7,8 +7,8 @@ font pango:Inconsolata 10
 
 output * bg #181a1f solid_color
 
-output "ViewSonic Corporation XG2402 SERIES V4K191902454" pos 0 0
-output "LG Electronics LG ULTRAGEAR 106MXQAB2564" pos 1920 0
+output "ViewSonic Corporation XG2402 SERIES V4K191902454" scale 1.125 pos 0 0
+output "LG Electronics LG ULTRAGEAR 106MXQAB2564" scale 1.375 pos 1707 0
 
 output "LG Electronics LG ULTRAFINE 602RMLM4L704" scale 1.375 pos    0 0
 output "LG Electronics LG ULTRAFINE 602RMDZ4L730" scale 1.375 pos 2793 0

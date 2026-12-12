@@ -28,7 +28,7 @@
          inherit (import nixpkgs-unstable {
           inherit (prev.stdenv.hostPlatform) system;
           inherit (prev) config;
-        }) claude-code discord firefox; # packages to get from nixpkgs-unstable
+        }) antigravity-cli claude-code discord firefox; # packages to get from nixpkgs-unstable
       })
     ];
 
@@ -80,6 +80,7 @@
 
       home.packages = with pkgs; [
         alacritty
+        antigravity-cli
         clang-tools
         claude-code
         fzf
