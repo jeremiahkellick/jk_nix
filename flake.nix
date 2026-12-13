@@ -381,7 +381,7 @@
 
         # override to fix `mv: cannot stat 'parser': No such file or directory`
         # caused by mingw gcc appending .exe to output file names
-        overlays = [(final: prev: {
+        overlays = overlays ++ [(final: prev: {
           tree-sitter = prev.tree-sitter // {
             buildGrammar = args: (prev.tree-sitter.buildGrammar args).overrideAttrs (old: {
               postBuild = (old.postBuild or "") + ''
@@ -412,6 +412,29 @@
             }} target/release/libblink_cmp_fuzzy.dll
           '';
         });
+
+        codediff-nvim = let
+          ver = pkgs.lib.head (pkgs.lib.splitString "-" pkgs.vimPlugins.codediff-nvim.version);
+          watcherVer = "0.23.2";
+          watcher = pkgs.fetchzip {
+            url = "https://github.com/esmuellert/codediff/releases/download/"
+              + "v${watcherVer}/codediff-watcher-${watcherVer}-windows-x64.zip";
+            hash = "sha256-tecLHLZ7pFrzTUdo3weYFOjNPY7fAGlal30cxhlE61k=";
+            stripRoot = false;
+          };
+        in pkgs.vimPlugins.codediff-nvim.overrideAttrs {
+          dontBuild = true;
+          nvimRequireCheck = [ "codediff" ];
+          preInstall = "";
+          postInstall = ''
+            ln -s ${pkgs.fetchurl {
+              url = "https://github.com/esmuellert/codediff.nvim/releases/download/"
+                + "v${ver}/libvscode_diff_windows_x64_${ver}.dll";
+              hash = "sha256-vSoG3bQaGz2ItnUEcABoiBZNg3lqZgPInsJueGNXNjo=";
+            }} $out/libvscode_diff.dll
+            ln -s ${watcher}/codediff-watcher.exe $out/codediff-watcher.exe
+          '';
+        };
 
         nvim-treesitter = mingw.vimPlugins.nvim-treesitter.withPlugins treesitterPlugins;
       };
