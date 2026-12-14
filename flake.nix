@@ -33,13 +33,14 @@
         inherit (unstable) antigravity-cli claude-code discord firefox; # packages to get from nixpkgs-unstable
         vimPlugins = prev.vimPlugins // {
           # Temporary fork with https://github.com/esmuellert/codediff.nvim/pull/622
+          # plus fix/lua-error-for-untracked-dir-simlinks
           codediff-nvim = unstable.vimPlugins.codediff-nvim.overrideAttrs {
             version = "4.2.2-pr622";
             src = prev.fetchFromGitHub {
               owner = "jeremiahkellick";
               repo = "codediff.nvim";
-              rev = "7414e97587b727f346f13fccc4df2ac2943c090d";
-              hash = "sha256-bTTtcpZej6ChFuN/F7MdeuO8JHwBCqO3CFhChqW5Bak=";
+              rev = "a5ab5bbf22d1dfed3e84bd6c6df937b1594488a1";
+              hash = "sha256-d8RnXRUtVYKGzCDgdAHjKofPnDRs7tOl54GzT8LwgXU=";
             };
           };
         };
