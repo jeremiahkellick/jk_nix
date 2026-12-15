@@ -21,7 +21,11 @@
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, home-manager, lanzaboote, nixos-wsl, ... }: let
-    experimental-features = [ "nix-command" "flakes" "ca-derivations" ];
+    nixSettings = {
+      experimental-features = [ "nix-command" "flakes" "ca-derivations" ];
+      cores = 8;
+      max-jobs = 16;
+    };
 
     overlays = [
       (final: prev: let
@@ -91,7 +95,7 @@
       home.stateVersion = "26.05";
 
       nix.package = lib.mkDefault pkgs.nix;
-      nix.settings.experimental-features = lib.mkDefault experimental-features;
+      nix.settings = lib.mapAttrs (_: lib.mkDefault) nixSettings;
 
       home.packages = with pkgs; [
         alacritty
@@ -185,7 +189,7 @@
         home-manager.nixosModules.home-manager
       ];
 
-      nix.settings.experimental-features = experimental-features;
+      nix.settings = nixSettings;
 
       nixpkgs.config.allowUnfree = true;
       nixpkgs.overlays = overlays;
